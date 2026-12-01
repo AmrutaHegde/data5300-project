@@ -131,14 +131,10 @@ def ratio_diff_test(c_trt, r_trt, c_ref, r_ref, alpha=ALPHA) -> dict:
     }
 
 
-def holm(pvalues) -> np.ndarray:
-    """Holm step-down adjusted p-values (FWER control, never less powerful than Bonferroni)."""
+def bonferroni(pvalues) -> np.ndarray:
+    """Bonferroni-adjusted p-values: min(1, m * p), controls the family-wise error rate (Lecture 6)."""
     p = np.asarray(pvalues, dtype=float)
-    order = np.argsort(p)
-    adjusted = np.minimum(1, np.maximum.accumulate(p[order] * np.arange(len(p), 0, -1)))
-    out = np.empty_like(p)
-    out[order] = adjusted
-    return out
+    return np.minimum(1, p * len(p))
 
 
 def one_way_anova(groups) -> dict:

@@ -3,7 +3,7 @@
 Team project (Fall 2026). Should Redhawk Rides lower its \$5 rider cancellation fee to \$3 or \$1?
 We analyze a rider-randomized experiment with three groups: \$5 (control), \$3 (treatment1), and \$1 (treatment2). It covers 530,756 riders and 1,402,312 ride requests from April 14 to May 26, 2019.
 
-**Recommendation: keep the \$5 fee.** Lower fees raised cancellations (10.0% → 15.4% → 18.8%) and reduced completed rides per rider (2.34 → 2.25 → 2.16, so −7.9% at \$1; all pairwise differences have Holm-adjusted p < 0.001).
+**Recommendation: keep the \$5 fee.** Lower fees raised cancellations (10.0% → 15.4% → 18.8%) and reduced completed rides per rider (2.34 → 2.25 → 2.16, so −7.9% at \$1; all pairwise differences have Bonferroni-adjusted p < 0.001).
 
 ## Files
 
@@ -11,7 +11,7 @@ We analyze a rider-randomized experiment with three groups: \$5 (control), \$3 (
 |---|---|
 | [`data_prep.ipynb`](./data_prep.ipynb) | **Part A**: load and join the data, quality checks, the team's data decisions, and the rider-level table |
 | [`analysis.ipynb`](./analysis.ipynb) | **Parts B–F**: metrics, descriptive comparison, hypothesis tests, resampling and robustness checks, recommendation, follow-up design |
-| [`redhawk.py`](./redhawk.py) | Shared code used by both notebooks (data loading, rider-level table, Welch / delta-method / Holm / ANOVA / bootstrap / permutation / sample size) |
+| [`redhawk.py`](./redhawk.py) | Shared code used by both notebooks (data loading, rider-level table, Welch / delta-method / Bonferroni / ANOVA / bootstrap / permutation / sample size) |
 | `outputs/figures/`, `outputs/tables/` | Figures and tables produced by `analysis.ipynb` |
 
 ## How to reproduce
@@ -35,7 +35,7 @@ All paths are relative, and random procedures use a fixed seed (`SEED = 5300` in
 - **Unit of analysis:** the rider, because riders were randomized. The cancellation rate uses rider-level (delta-method) standard errors.
 - **Primary metric:** completed rides per rider. A ride counts as completed if it was not canceled and has both pickup and drop-off times (Definition B). Definition A, which only requires that the ride was not canceled, is a robustness check.
 - **Tests:** α = 0.05, two-sided.
-  - One-way ANOVA and Welch ANOVA, then pairwise Welch t-tests with Holm adjustment (3 primary comparisons; 15 secondary comparisons in a separate family).
+  - One-way ANOVA and Welch ANOVA, then pairwise Welch t-tests with Bonferroni adjustment (3 primary comparisons; 15 secondary comparisons in a separate family).
   - 95% confidence intervals for every difference.
 - **Checks:**
   - sample ratio mismatch (chi-square)
