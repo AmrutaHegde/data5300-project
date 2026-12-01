@@ -1,0 +1,5 @@
+minimum detectable effect,delta,riders_per_arm,total_riders
+5% of the control mean,0.11709215406884697,8059,16118
+3% of the control mean,0.07025529244130818,22386,44772
+2% of the control mean,0.046836861627538785,50367,100734
+1% of the control mean,0.023418430813769393,201466,402932

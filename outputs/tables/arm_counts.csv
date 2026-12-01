@@ -1,0 +1,4 @@
+variant,fee,riders,requests,canceled,completed_def_b,completed_def_a,rider_payments
+control,5,176856,460976,46214,414169,414762,6493070.6
+treatment1,3,176900,470449,72335,397540,398114,6198026.56
+treatment2,1,177000,470887,88501,381772,382386,5829468.61
